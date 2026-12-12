@@ -1,0 +1,388 @@
+{
+  "name": "B2B_RevOps_Stale_Deal_Hygiene",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "37b0b0af-fe27-4698-8f8f-88837dc63179",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1VQ2f5rlGdFsGq9D2LZYrM9lXB5mCMImHodc2WkLD3KU",
+          "mode": "list",
+          "cachedResultName": "B2B_RevOps_Live_Pipeline",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1VQ2f5rlGdFsGq9D2LZYrM9lXB5mCMImHodc2WkLD3KU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Pipeline",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1VQ2f5rlGdFsGq9D2LZYrM9lXB5mCMImHodc2WkLD3KU/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "8f63659d-a9cd-45f7-9187-e5756bdb28ee",
+      "name": "Get row(s) in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "RPDTFpWCaq1MPxaB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "3aa0c6e0-552f-47f3-9f80-908064248874",
+              "leftValue": "={{ Number($json['Days_In_Stage']) }}",
+              "rightValue": 7,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            },
+            {
+              "id": "09b473ca-b6c1-4e17-9877-d09b0582ccd1",
+              "leftValue": "={{ $json['Pipeline_Stage'] }}",
+              "rightValue": "Closed",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "f88ab974-35e1-4817-85a1-3ade8c5f21f3",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1VQ2f5rlGdFsGq9D2LZYrM9lXB5mCMImHodc2WkLD3KU",
+          "mode": "list",
+          "cachedResultName": "B2B_RevOps_Live_Pipeline",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1VQ2f5rlGdFsGq9D2LZYrM9lXB5mCMImHodc2WkLD3KU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Pipeline",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1VQ2f5rlGdFsGq9D2LZYrM9lXB5mCMImHodc2WkLD3KU/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $json.row_number }}",
+            "Stall_Risk": "High Risk",
+            "Automation_Status": "Flagged - Stale (>7d)"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Lead_ID",
+              "displayName": "Lead_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timestamp_Received",
+              "displayName": "Timestamp_Received",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company_Name",
+              "displayName": "Company_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Contact_Email",
+              "displayName": "Contact_Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Industry_Vertical",
+              "displayName": "Industry_Vertical",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Motion_Type",
+              "displayName": "Motion_Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ICP_Score",
+              "displayName": "ICP_Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Intent_Tier",
+              "displayName": "Intent_Tier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Assigned_Owner",
+              "displayName": "Assigned_Owner",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Pipeline_Stage",
+              "displayName": "Pipeline_Stage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Days_In_Stage",
+              "displayName": "Days_In_Stage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Stall_Risk",
+              "displayName": "Stall_Risk",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ACV_INR",
+              "displayName": "ACV_INR",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Win_Prob",
+              "displayName": "Win_Prob",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Weighted_Pipeline_INR",
+              "displayName": "Weighted_Pipeline_INR",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Automation_Status",
+              "displayName": "Automation_Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "f5f94b11-6e09-4f56-aa09-991ce3577e4a",
+      "name": "Update row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        -96
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "RPDTFpWCaq1MPxaB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "santhoshbharathi82@gmail.com",
+        "subject": "={{ '[Stale Deal Alert] ' + $('If').item.json['Company_Name'] + ' idle for ' + $('If').item.json['Days_In_Stage'] + ' days (₹' + $('If').item.json['ACV_INR'] + ')' }}",
+        "emailType": "text",
+        "message": "=Daily RevOps Pipeline Hygiene Alert\n\nLead ID: {{ $('If').item.json['Lead_ID'] }}\nCompany: {{ $('If').item.json['Company_Name'] }}\nAssigned Owner: {{ $('If').item.json['Assigned_Owner'] }}\nCurrent Stage: {{ $('If').item.json['Pipeline_Stage'] }}\nDays In Stage: {{ $('If').item.json['Days_In_Stage'] }} days\nEstimated ACV: ₹{{ $('If').item.json['ACV_INR'] }}\nStall Risk: High Risk\n\nAction Required: Follow up today or update pipeline stage in B2B_RevOps_Live_Pipeline.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        848,
+        -96
+      ],
+      "id": "fb5eac01-48b5-4e10-b7ac-d5a158904fb8",
+      "name": "Send a message",
+      "webhookId": "1d17e870-94ef-4ea6-899a-975fcfb84480",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "uNqNWfPRgFzndFco",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "a797fb17-4907-4c7a-8070-b76144a175b6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c193f2f1850f8a140b3c2fa0036a246d16a47368d27a1b2d51e40ad5538ba184"
+  },
+  "nodeGroups": [],
+  "id": "7YkZButeTW0dpw5f",
+  "tags": []
+}

@@ -1,0 +1,586 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1o4a6zT4TCBndvLWDzeSVDCyn2Mql8y-gsIWLRRbC5HU",
+          "mode": "list",
+          "cachedResultName": "Untitled form (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1o4a6zT4TCBndvLWDzeSVDCyn2Mql8y-gsIWLRRbC5HU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "1491989059",
+          "mode": "id"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2c2c3d54-1c68-4bcc-b45e-438fbb5253e6",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "Lp4EGPMI0b0uXef4",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "2bae7027-1247-474b-bcbe-91874a1cde84",
+              "leftValue": "={{ $json['Work Email'] }}",
+              "rightValue": "@(gmail|yahoo|outlook|hotmail)\\.com$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        224,
+        0
+      ],
+      "id": "18a379e5-db28-4e67-8fd0-06acef25e429",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1VQ2f5rlGdFsGq9D2LZYrM9lXB5mCMImHodc2WkLD3KU",
+          "mode": "list",
+          "cachedResultName": "B2B_RevOps_Live_Pipeline",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1VQ2f5rlGdFsGq9D2LZYrM9lXB5mCMImHodc2WkLD3KU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Pipeline",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1VQ2f5rlGdFsGq9D2LZYrM9lXB5mCMImHodc2WkLD3KU/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Company_Name": "={{ $json['Company name'] }}",
+            "Contact_Email": "={{ $json['Work Email'] }}",
+            "Industry_Vertical": "={{ $('Google Sheets Trigger').item.json['Industry Vertical '] }}",
+            "ACV_INR": "={{ $('Google Sheets Trigger').item.json['Estimated Annual Budget (₹)'] }}",
+            "Motion_Type": "={{ $json['Motion Type'] }}",
+            "Intent_Tier": "Tier 3 - Nurture",
+            "Automation_Status": "Personal Email - Nurture",
+            "Timestamp_Received": "={{ $('Google Sheets Trigger').item.json.Timestamp }}",
+            "Lead_ID": "=={{ $now.toMillis() }}",
+            "Assigned_Owner": "Nurture Queue",
+            "Pipeline_Stage": "New Lead",
+            "Days_In_Stage": "0",
+            "Win_Prob": "0.10"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Lead_ID",
+              "displayName": "Lead_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timestamp_Received",
+              "displayName": "Timestamp_Received",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company_Name",
+              "displayName": "Company_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Contact_Email",
+              "displayName": "Contact_Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Industry_Vertical",
+              "displayName": "Industry_Vertical",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Motion_Type",
+              "displayName": "Motion_Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ICP_Score",
+              "displayName": "ICP_Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Intent_Tier",
+              "displayName": "Intent_Tier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Assigned_Owner",
+              "displayName": "Assigned_Owner",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Pipeline_Stage",
+              "displayName": "Pipeline_Stage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Days_In_Stage",
+              "displayName": "Days_In_Stage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Stall_Risk",
+              "displayName": "Stall_Risk",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ACV_INR",
+              "displayName": "ACV_INR",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Win_Prob",
+              "displayName": "Win_Prob",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Weighted_Pipeline_INR",
+              "displayName": "Weighted_Pipeline_INR",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Automation_Status",
+              "displayName": "Automation_Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        -96
+      ],
+      "id": "5b6fc52f-cddc-4cde-bfd1-d30a8e1b7bdb",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "RPDTFpWCaq1MPxaB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const owners = [\"Ananya R.\", \"Karthik M.\", \"Vikram S.\"];\n\nreturn items.map((item, idx) => {\n  const data = item.json;\n  const vertical = String(data[\"Industry Vertical\"] || \"\");\n  const motion = String(data[\"Motion Type\"] || \"\");\n  const budget = Number(data[\"Estimated Annual Budget (₹)\"] || 0);\n\n  let score = 70;\n  if ([\"FinTech\", \"Health Tech\", \"Supply Chain SaaS\", \"E-Commerce Tech\"].includes(vertical)) {\n    score += 10;\n  }\n  if (motion === \"Inbound Demo\" || motion === \"BD Partner\") {\n    score += 5;\n  }\n  if (budget >= 2400000) {\n    score += 10;\n  } else if (budget >= 1500000) {\n    score += 5;\n  }\n  score = Math.min(score, 98);\n\n  let intentTier = \"Tier 3 - Nurture\";\n  let winProb = 0.20;\n  if (score >= 85) {\n    intentTier = \"Tier 1 - Hot\";\n    winProb = 0.50;\n  } else if (score >= 75) {\n    intentTier = \"Tier 2 - Warm\";\n    winProb = 0.30;\n  }\n\n  return {\n    json: {\n      ...data,\n      Lead_ID: `LEAD-${Date.now()}-${idx + 1}`,\n      ICP_Score: score,\n      Intent_Tier: intentTier,\n      Assigned_Owner: owners[idx % owners.length],\n      Pipeline_Stage: \"Qualified (SQL)\",\n      Days_In_Stage: 0,\n      ACV_INR: budget,\n      Win_Prob: winProb,\n      Automation_Status: \"Routed - Work Email\"\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        96
+      ],
+      "id": "4d4ee408-d51a-4868-9a36-f1a7b8c31559",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1VQ2f5rlGdFsGq9D2LZYrM9lXB5mCMImHodc2WkLD3KU",
+          "mode": "list",
+          "cachedResultName": "B2B_RevOps_Live_Pipeline",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1VQ2f5rlGdFsGq9D2LZYrM9lXB5mCMImHodc2WkLD3KU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Pipeline",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1VQ2f5rlGdFsGq9D2LZYrM9lXB5mCMImHodc2WkLD3KU/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Timestamp_Received": "={{ $('Google Sheets Trigger').item.json.Timestamp }}",
+            "Company_Name": "={{ $('Google Sheets Trigger').item.json['Company name'] }}",
+            "Industry_Vertical": "={{ $('Google Sheets Trigger').item.json['Industry Vertical '] }}",
+            "Contact_Email": "={{ $('Google Sheets Trigger').item.json['Work Email'] }}",
+            "Motion_Type": "={{ $('Google Sheets Trigger').item.json['Motion Type'] }}",
+            "Lead_ID": "={{ 'LEAD-' + $now.toMillis() }}\n",
+            "ICP_Score": "={{ 70 + (['FinTech','Health Tech','Supply Chain SaaS','E-Commerce Tech'].includes($json['Industry Vertical']) ? 10 : 0) + (['Inbound Demo','BD Partner'].includes($json['Motion Type']) ? 5 : 0) + (Number($json['Estimated Annual Budget (₹)']) >= 2400000 ? 10 : (Number($json['Estimated Annual Budget (₹)']) >= 1500000 ? 5 : 0)) }}",
+            "Intent_Tier": "={{ (70 + (['FinTech','Health Tech','Supply Chain SaaS','E-Commerce Tech'].includes($json['Industry Vertical']) ? 10 : 0) + (['Inbound Demo','BD Partner'].includes($json['Motion Type']) ? 5 : 0) + (Number($json['Estimated Annual Budget (₹)']) >= 2400000 ? 10 : (Number($json['Estimated Annual Budget (₹)']) >= 1500000 ? 5 : 0))) >= 85 ? 'Tier 1 - Hot' : ((70 + (['FinTech','Health Tech','Supply Chain SaaS','E-Commerce Tech'].includes($json['Industry Vertical']) ? 10 : 0) + (['Inbound Demo','BD Partner'].includes($json['Motion Type']) ? 5 : 0) + (Number($json['Estimated Annual Budget (₹)']) >= 2400000 ? 10 : (Number($json['Estimated Annual Budget (₹)']) >= 1500000 ? 5 : 0))) >= 75 ? 'Tier 2 - Warm' : 'Tier 3 - Nurture') }}\n",
+            "Assigned_Owner": "={{ ['Ananya R.', 'Karthik M.', 'Vikram S.'][$execution.id.toString().charCodeAt($execution.id.toString().length - 1) % 3] }}",
+            "ACV_INR": "={{ Number($json['Estimated Annual Budget (₹)']) }}",
+            "Win_Prob": "={{ (70 + (['FinTech','Health Tech','Supply Chain SaaS','E-Commerce Tech'].includes($json['Industry Vertical']) ? 10 : 0) + (['Inbound Demo','BD Partner'].includes($json['Motion Type']) ? 5 : 0) + (Number($json['Estimated Annual Budget (₹)']) >= 2400000 ? 10 : (Number($json['Estimated Annual Budget (₹)']) >= 1500000 ? 5 : 0))) >= 85 ? 0.5 : 0.3 }}",
+            "Days_In_Stage": "0",
+            "Pipeline_Stage": "Qualified (SQL)",
+            "Automation_Status": "Routed - Work Email"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Lead_ID",
+              "displayName": "Lead_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timestamp_Received",
+              "displayName": "Timestamp_Received",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company_Name",
+              "displayName": "Company_Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Contact_Email",
+              "displayName": "Contact_Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Industry_Vertical",
+              "displayName": "Industry_Vertical",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Motion_Type",
+              "displayName": "Motion_Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ICP_Score",
+              "displayName": "ICP_Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Intent_Tier",
+              "displayName": "Intent_Tier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Assigned_Owner",
+              "displayName": "Assigned_Owner",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Pipeline_Stage",
+              "displayName": "Pipeline_Stage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Days_In_Stage",
+              "displayName": "Days_In_Stage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Stall_Risk",
+              "displayName": "Stall_Risk",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ACV_INR",
+              "displayName": "ACV_INR",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Win_Prob",
+              "displayName": "Win_Prob",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Weighted_Pipeline_INR",
+              "displayName": "Weighted_Pipeline_INR",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Automation_Status",
+              "displayName": "Automation_Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        96
+      ],
+      "id": "ef593f31-4d54-4723-8d48-07081d565dbe",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "RPDTFpWCaq1MPxaB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "santhoshbharathi82@gmail.com",
+        "subject": "={{ '[' + $json['Intent_Tier'] + '] New B2B Lead: ' + $json['Company_Name'] + ' (₹' + $json['ACV_INR'] + ')' }}\n",
+        "emailType": "text",
+        "message": "=New Qualified B2B Lead Routed\n\nLead ID: {{ $json['Lead_ID'] }}\nCompany: {{ $json['Company_Name'] }}\nWork Email: {{ $json['Contact_Email'] }}\nIndustry: {{ $json['Industry_Vertical'] }}\nMotion Type: {{ $json['Motion_Type'] }}\n\nICP Score: {{ $json['ICP_Score'] }}/100\nIntent Tier: {{ $json['Intent_Tier'] }}\nAssigned Owner: {{ $json['Assigned_Owner'] }}\nEstimated ACV: ₹{{ $json['ACV_INR'] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        896,
+        96
+      ],
+      "id": "78804d65-6120-4e0f-8ef0-5798fa57831a",
+      "name": "Send a message",
+      "webhookId": "376deb1c-038c-492d-aa9b-3bae5df821db",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "uNqNWfPRgFzndFco",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "de0b1160-763f-44b6-bd7c-9541957d5ab2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c193f2f1850f8a140b3c2fa0036a246d16a47368d27a1b2d51e40ad5538ba184"
+  },
+  "nodeGroups": [],
+  "id": "nmVddYcAEfc0JAYA",
+  "tags": []
+}
