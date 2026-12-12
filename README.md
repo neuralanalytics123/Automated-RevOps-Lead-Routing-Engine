@@ -1,6 +1,8 @@
 # Automated B2B RevOps Lead Routing & Pipeline Hygiene Engine
 
 An end-to-end Revenue Operations (RevOps) automation system built with **n8n**, **Google Forms**, **Google Sheets**, and **Gmail** that eliminates manual lead triage, enforces ICP-based scoring and round-robin owner assignment, and automatically flags stalled pipeline deals.
+<img width="1847" height="1008" alt="Screenshot From 2026-12-12 14-53-41" src="https://github.com/user-attachments/assets/4783a8e2-8db1-455d-8a3a-36302d946bc8" />
+
 
 ## Architecture Overview
 
